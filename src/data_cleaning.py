@@ -11,7 +11,6 @@ def clean(df: pd.DataFrame) -> pd.DataFrame:
 
     # TotalCharges is stored as string; blank strings are new customers with 0 tenure
     df["TotalCharges"] = pd.to_numeric(df["TotalCharges"].str.strip(), errors="coerce")
-    # Drop the 11 rows where TotalCharges couldn't be parsed (all have tenure == 0)
     df = df.dropna(subset=["TotalCharges"]).reset_index(drop=True)
 
     # Target: Yes/No → 1/0

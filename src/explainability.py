@@ -16,7 +16,7 @@ import joblib
 import numpy as np
 import pandas as pd
 import matplotlib
-matplotlib.use("Agg")          # non-interactive backend — safe for saving to file
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import shap
 from sklearn.model_selection import train_test_split
@@ -84,7 +84,7 @@ def plot_shap_summary(shap_values: np.ndarray,
                       X_test_t: np.ndarray,
                       feature_names: list[str]) -> None:
     """
-    Beeswarm summary plot — one dot per customer per feature.
+    Beeswarm summary plot - one dot per customer per feature.
 
     How to read it:
       - Features are ranked top-to-bottom by mean |SHAP value| (most impactful first).
